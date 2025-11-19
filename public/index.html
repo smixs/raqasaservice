@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Chatbot - Gemini File Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 RAG Chatbot</h1>
+      <p>Chat with your documents using Gemini AI</p>
+    </header>
+
+    <div class="main-content">
+      <!-- Document Library Section -->
+      <aside class="sidebar">
+        <div class="section">
+          <h2>Document Library</h2>
+
+          <div class="upload-section">
+            <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx" hidden>
+            <button id="uploadBtn" class="btn btn-primary">
+              <span>📤 Upload Document</span>
+            </button>
+          </div>
+
+          <div class="filter-section">
+            <input
+              type="text"
+              id="ownerFilter"
+              placeholder="Owner (default)"
+              value="default"
+            >
+            <input
+              type="text"
+              id="folderFilter"
+              placeholder="Folder (root)"
+              value="root"
+            >
+          </div>
+
+          <div id="documentList" class="document-list">
+            <p class="loading">Loading documents...</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Chat Section -->
+      <main class="chat-section">
+        <div class="chat-container">
+          <div id="chatMessages" class="chat-messages">
+            <div class="welcome-message">
+              <h3>Welcome to RAG Chatbot!</h3>
+              <p>Upload documents and start asking questions about them.</p>
+              <p class="tip">💡 Tip: The chatbot will use all uploaded documents to answer your questions.</p>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Ask a question about your documents..."
+              disabled
+            >
+            <button id="sendBtn" class="btn btn-send" disabled>Send</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
